@@ -76,6 +76,19 @@ if (presetRoom) {
 }
 
 // =========================================================
+// 映像の割り当て + 再生
+// =========================================================
+// スマホ（特に iOS Safari）では autoplay 属性だけでは再生が始まらない
+// ことがあるため、srcObject 設定後に明示的に play() を呼ぶ。
+function attachStream(videoEl, stream) {
+  videoEl.srcObject = stream;
+  const p = videoEl.play();
+  if (p && typeof p.catch === "function") {
+    p.catch((err) => console.warn("video.play() に失敗", err));
+  }
+}
+
+// =========================================================
 // 通話開始
 // =========================================================
 async function start(code) {
@@ -95,12 +108,14 @@ async function start(code) {
     return;
   }
 
-  localVideo.srcObject = localStream;
-
-  // 画面切り替え
+  // 画面切り替え（先に表示してから映像を割り当てる）
+  // iOS Safari は display:none の <video> に srcObject を設定すると
+  // 自動再生されないため、表示後に割り当てて明示的に play() する。
   lobby.hidden = true;
   callScreen.hidden = false;
   setStatus("接続中…");
+
+  attachStream(localVideo, localStream);
 
   // 共有しやすいよう URL を更新
   history.replaceState(null, "", `?room=${encodeURIComponent(code)}`);
@@ -192,7 +207,7 @@ function createPeerConnection() {
 
   // 相手の映像/音声を受信
   pc.addEventListener("track", (e) => {
-    remoteVideo.srcObject = e.streams[0];
+    attachStream(remoteVideo, e.streams[0]);
     remotePlaceholder.hidden = true;
     setStatus("通話中");
   });
