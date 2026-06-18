@@ -2,7 +2,7 @@
   // Cloudflare Workers の設定ファイル（無料プランで動作）
   // ドキュメント: https://developers.cloudflare.com/workers/wrangler/configuration/
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "video-chat",
+  "name": "video",
   "main": "src/index.js",
   "compatibility_date": "2025-04-01",
 
