@@ -1,16 +1,16 @@
-/* Crimson Talk — クリムゾンレッドのビデオチャット UI
+/* クンクンくん におい — ピンクのビデオチャット UI
    方針: 1画面に収める（スクロール禁止）・PC/タブレット/スマホ対応 */
 
 :root {
-  --crimson: #dc143c;
-  --crimson-dark: #9e0f2c;
-  --crimson-glow: rgba(220, 20, 60, 0.45);
-  --bg: #120406;
-  --bg-soft: #1d0a0d;
+  --pink: #ff2d76;
+  --pink-dark: #c20e54;
+  --pink-glow: rgba(255, 45, 118, 0.45);
+  --bg: #140610;
+  --bg-soft: #1f0a18;
   --surface: rgba(255, 255, 255, 0.06);
   --surface-border: rgba(255, 255, 255, 0.12);
-  --text: #fff5f6;
-  --text-dim: #e7b7be;
+  --text: #fff5f9;
+  --text-dim: #f1b9d0;
 }
 
 * {
@@ -35,7 +35,7 @@ body {
   background:
     radial-gradient(
       1200px 600px at 50% -10%,
-      rgba(220, 20, 60, 0.35),
+      rgba(255, 45, 118, 0.38),
       transparent 60%
     ),
     linear-gradient(160deg, var(--bg), var(--bg-soft));
@@ -80,8 +80,8 @@ body {
 }
 
 .logo span {
-  color: var(--crimson);
-  text-shadow: 0 0 24px var(--crimson-glow);
+  color: var(--pink);
+  text-shadow: 0 0 24px var(--pink-glow);
 }
 
 .tagline {
@@ -111,8 +111,8 @@ body {
 }
 
 .field input:focus {
-  border-color: var(--crimson);
-  box-shadow: 0 0 0 3px var(--crimson-glow);
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px var(--pink-glow);
 }
 
 .btn {
@@ -133,8 +133,8 @@ body {
 
 .btn.primary {
   color: #fff;
-  background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
-  box-shadow: 0 8px 24px var(--crimson-glow);
+  background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+  box-shadow: 0 8px 24px var(--pink-glow);
 }
 
 .btn.primary:hover {
@@ -197,7 +197,7 @@ body {
   aspect-ratio: 3 / 4;
   border-radius: 16px;
   overflow: hidden;
-  border: 2px solid var(--crimson);
+  border: 2px solid var(--pink);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   background: #000;
   z-index: 2;
@@ -294,9 +294,9 @@ body {
 }
 
 .ctrl.danger {
-  background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+  background: linear-gradient(135deg, var(--pink), var(--pink-dark));
   border-color: transparent;
-  box-shadow: 0 8px 20px var(--crimson-glow);
+  box-shadow: 0 8px 20px var(--pink-glow);
 }
 
 .ctrl.danger .ico {

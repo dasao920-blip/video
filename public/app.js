@@ -1,4 +1,4 @@
-// Crimson Talk — フロントエンドのビデオチャットロジック
+// クンクンくん におい — フロントエンドのビデオチャットロジック
 //
 // 流れ:
 //   1. ローカルのカメラ/マイクを取得（getUserMedia）
@@ -248,7 +248,7 @@ $("share-btn").addEventListener("click", async () => {
   const url = `${location.origin}/?room=${encodeURIComponent(roomCode)}`;
   try {
     if (navigator.share) {
-      await navigator.share({ title: "Crimson Talk", url });
+      await navigator.share({ title: "クンクンくん におい", url });
     } else {
       await navigator.clipboard.writeText(url);
       const btn = $("share-btn");

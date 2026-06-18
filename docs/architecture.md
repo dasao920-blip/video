@@ -1,6 +1,6 @@
 # アーキテクチャ
 
-Crimson Talk は **Cloudflare Workers のみ**（Pages 不使用）で動くシンプルな
+クンクンくん におい は **Cloudflare Workers のみ**（Pages 不使用）で動くシンプルな
 1対1 ビデオチャットです。映像/音声は WebRTC で**ブラウザ間を直接 P2P**で流れ、
 Cloudflare 側は接続確立のためのシグナリング（小さな制御メッセージ）の中継だけを担います。
 
@@ -27,7 +27,7 @@ Cloudflare 側は接続確立のためのシグナリング（小さな制御メ
 | `src/index.js` | Worker エントリ。`/api/room/:code/ws` を Durable Object へルーティング。それ以外は `ASSETS` で静的配信。`Room` クラスを export。 |
 | `Room`（`src/index.js` 内） | Durable Object。WebSocket Hibernation API で最大2接続を保持し、片方のメッセージをもう片方へ中継。 |
 | `public/index.html` | ロビー＋通話画面（シングルページ）。 |
-| `public/styles.css` | クリムゾンレッドのテーマ、1画面完結（スクロールなし）、レスポンシブ。 |
+| `public/styles.css` | ピンクのテーマ、1画面完結（スクロールなし）、レスポンシブ。 |
 | `public/app.js` | WebRTC（getUserMedia / RTCPeerConnection）とシグナリングのクライアント処理。 |
 
 ## シグナリングのフロー

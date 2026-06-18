@@ -5,7 +5,7 @@
 
 ## プロジェクト概要
 
-**Crimson Talk** — Cloudflare Workers だけで動くシンプルな **1対1 ビデオチャット**。
+**クンクンくん におい** — Cloudflare Workers だけで動くシンプルな **1対1 ビデオチャット**。
 映像/音声は WebRTC で P2P 直接通信し、Worker + Durable Object は
 シグナリング（制御メッセージ）の中継のみを担う。
 
@@ -28,7 +28,7 @@ npm run deploy                 # 手動デプロイ（= wrangler deploy）
 src/index.js     # Worker エントリ + Room（Durable Object）
 public/          # 静的アセット（assets バインディングで配信）
   index.html     #   ロビー + 通話画面
-  styles.css     #   クリムゾンレッドのテーマ / 1画面完結
+  styles.css     #   ピンクのテーマ / 1画面完結
   app.js         #   WebRTC + シグナリングのクライアント処理
 wrangler.jsonc   # Cloudflare Workers 設定
 docs/            # 詳細ドキュメント
@@ -53,7 +53,7 @@ docs/            # 詳細ドキュメント
 
 ## デザイン方針
 
-- テーマカラー: クリムゾンレッド（`#dc143c` 基調、変数は `public/styles.css` の `:root`）。
+- テーマカラー: ピンク（`#ff2d76` 基調、変数は `public/styles.css` の `:root`）。
 - **スクロールさせない**: `height: 100dvh; overflow: hidden;` を維持。
 - PC / タブレット / スマホ対応（レスポンシブ）。`viewport-fit=cover` と
   `env(safe-area-inset-*)` でノッチ端末にも対応。
