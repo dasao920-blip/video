@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1"
+    />
+    <meta name="theme-color" content="#dc143c" />
+    <title>Crimson Talk — ビデオチャット</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!-- ロビー画面：ルームに入る前 -->
+    <section id="lobby" class="screen">
+      <div class="card">
+        <h1 class="logo">Crimson<span>Talk</span></h1>
+        <p class="tagline">シンプルな 1対1 ビデオチャット</p>
+        <label class="field">
+          <span>ルームコード</span>
+          <input
+            id="room-input"
+            type="text"
+            inputmode="latin"
+            autocomplete="off"
+            placeholder="例: my-room"
+            maxlength="40"
+          />
+        </label>
+        <button id="join-btn" class="btn primary">参加する</button>
+        <button id="random-btn" class="btn ghost">ランダムなルームを作成</button>
+        <p id="lobby-error" class="error" hidden></p>
+      </div>
+    </section>
+
+    <!-- 通話画面 -->
+    <section id="call" class="screen" hidden>
+      <div class="videos">
+        <div class="video-tile remote-tile">
+          <video id="remote-video" autoplay playsinline></video>
+          <div id="remote-placeholder" class="placeholder">
+            相手の参加を待っています…
+          </div>
+        </div>
+        <div class="video-tile local-tile">
+          <video id="local-video" autoplay playsinline muted></video>
+          <span class="tile-label">あなた</span>
+        </div>
+      </div>
+
+      <div class="topbar">
+        <span id="status" class="status">接続中…</span>
+        <button id="share-btn" class="chip">招待リンクをコピー</button>
+      </div>
+
+      <div class="controls">
+        <button id="mic-btn" class="ctrl" title="マイク">
+          <span class="ico">🎤</span>
+        </button>
+        <button id="cam-btn" class="ctrl" title="カメラ">
+          <span class="ico">📷</span>
+        </button>
+        <button id="hangup-btn" class="ctrl danger" title="退出">
+          <span class="ico">📞</span>
+        </button>
+      </div>
+    </section>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
