@@ -1,0 +1,14 @@
+{
+  "name": "video-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloudflare Workers 上で動くシンプルな 1対1 ビデオチャット",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "start": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.101.0"
+  }
+}

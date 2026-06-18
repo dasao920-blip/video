@@ -1,0 +1,315 @@
+/* Crimson Talk — クリムゾンレッドのビデオチャット UI
+   方針: 1画面に収める（スクロール禁止）・PC/タブレット/スマホ対応 */
+
+:root {
+  --crimson: #dc143c;
+  --crimson-dark: #9e0f2c;
+  --crimson-glow: rgba(220, 20, 60, 0.45);
+  --bg: #120406;
+  --bg-soft: #1d0a0d;
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.12);
+  --text: #fff5f6;
+  --text-dim: #e7b7be;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  /* 100dvh + overflow hidden でスクロールを発生させない */
+  height: 100dvh;
+  overflow: hidden;
+  font-family:
+    system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN",
+    "Noto Sans JP", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(
+      1200px 600px at 50% -10%,
+      rgba(220, 20, 60, 0.35),
+      transparent 60%
+    ),
+    linear-gradient(160deg, var(--bg), var(--bg-soft));
+  -webkit-tap-highlight-color: transparent;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- ロビー ---------- */
+#lobby {
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top) 20px env(safe-area-inset-bottom);
+}
+
+.card {
+  width: min(92vw, 380px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px 24px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.logo {
+  font-size: clamp(28px, 7vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  text-align: center;
+}
+
+.logo span {
+  color: var(--crimson);
+  text-shadow: 0 0 24px var(--crimson-glow);
+}
+
+.tagline {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.field input {
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--surface-border);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--text);
+  font-size: 16px; /* iOS の自動ズーム防止 */
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.field input:focus {
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px var(--crimson-glow);
+}
+
+.btn {
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: none;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.08s,
+    filter 0.15s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn.primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+  box-shadow: 0 8px 24px var(--crimson-glow);
+}
+
+.btn.primary:hover {
+  filter: brightness(1.08);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--text-dim);
+  border: 1px solid var(--surface-border);
+}
+
+.error {
+  color: #ff9aa6;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---------- 通話画面 ---------- */
+#call {
+  flex-direction: column;
+}
+
+.videos {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.remote-tile {
+  position: absolute;
+  inset: 0;
+  background: #000;
+}
+
+.remote-tile video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  color: var(--text-dim);
+  font-size: 15px;
+}
+
+/* 自分の映像はワイプ表示 */
+.local-tile {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: clamp(96px, 26vw, 180px);
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid var(--crimson);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  background: #000;
+  z-index: 2;
+}
+
+.local-tile video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* 自分の映像は鏡像に */
+}
+
+.tile-label {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--text);
+}
+
+.topbar {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 10px);
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 3;
+}
+
+.status {
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--surface-border);
+}
+
+.chip {
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.chip:active {
+  transform: scale(0.97);
+}
+
+.controls {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  align-items: center;
+  padding: 16px 16px calc(env(safe-area-inset-bottom) + 16px);
+  z-index: 3;
+}
+
+.ctrl {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition:
+    transform 0.08s,
+    background 0.15s;
+}
+
+.ctrl .ico {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.ctrl:active {
+  transform: scale(0.94);
+}
+
+.ctrl.off {
+  background: rgba(255, 255, 255, 0.02);
+  opacity: 0.55;
+}
+
+.ctrl.danger {
+  background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+  border-color: transparent;
+  box-shadow: 0 8px 20px var(--crimson-glow);
+}
+
+.ctrl.danger .ico {
+  transform: rotate(135deg);
+  display: inline-block;
+}
+
+/* 横長画面（PC・タブレット横）では自分の映像を少し大きめに */
+@media (min-aspect-ratio: 1/1) and (min-width: 700px) {
+  .local-tile {
+    width: clamp(160px, 18vw, 260px);
+  }
+  .controls {
+    gap: 24px;
+  }
+}
